@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Festa do Sangue — Guia de Oneshot</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Josefin+Sans:wght@100;300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d0b09;
+  --paper: #f2ead8;
+  --paper-dark: #e0d4b8;
+  --paper-mid: #ece3cc;
+  --red: #9b1c1c;
+  --red-light: #c0272d;
+  --red-pale: #f5e8e8;
+  --gold: #b8860b;
+  --gold-light: #d4a017;
+  --brown: #4a3728;
+  --brown-light: #7a5c42;
+  --shadow: rgba(13,11,9,0.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: #2a1f14;
+  font-family: 'EB Garamond', serif;
+  font-size: 17px;
+  color: var(--ink);
+  line-height: 1.75;
+}
+
+/* ── PAGE WRAPPER (simula papel) ── */
+.page {
+  max-width: 960px;
+  margin: 3rem auto;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px rgba(74,55,40,0.3),
+    0 4px 6px rgba(0,0,0,0.3),
+    0 20px 60px rgba(0,0,0,0.5),
+    inset 0 0 80px rgba(74,55,40,0.06);
+  position: relative;
+}
+
+/* textura de papel */
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+/* ── MARGEM VERMELHA (caderno) ── */
+.page::after {
+  content: '';
+  position: absolute;
+  left: 90px; top: 0; bottom: 0;
+  width: 1px;
+  background: rgba(155,28,28,0.2);
+  pointer-events: none;
+}
+
+/* ── CAPA ── */
+.capa {
+  position: relative;
+  padding: 5rem 5rem 4rem;
+  border-bottom: 2px solid var(--brown);
+  text-align: center;
+  background: linear-gradient(to bottom, var(--paper-mid), var(--paper));
+  overflow: hidden;
+}
+
+.capa::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(155,28,28,0.04), transparent);
+  pointer-events: none;
+}
+
+.capa-stamp {
+  display: inline-block;
+  border: 2px solid var(--red);
+  padding: 0.3rem 1.5rem;
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 100;
+  font-size: 0.7rem;
+  letter-spacing: 0.5em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.capa-stamp::before,
+.capa-stamp::after {
+  content: '✦';
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  font-size: 0.5rem;
+  color: var(--red);
+}
+.capa-stamp::before { left: -1.5rem; }
+.capa-stamp::after { right: -1.5rem; }
+
+.capa-symbol {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 1.5rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 8px rgba(155,28,28,0.3));
+}
+
+.capa-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.capa-title em {
+  color: var(--red);
+  font-style: italic;
+}
+
+.capa-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--brown-light);
+  margin-bottom: 2rem;
+}
+
+.capa-line {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+.capa-line .hr { flex: 1; max-width: 120px; height: 1px; background: var(--brown); opacity: 0.4; }
+.capa-line .dot { width: 6px; height: 6px; background: var(--red); transform: rotate(45deg); }
+
+.capa-meta {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  color: var(--brown-light);
+  text-transform: uppercase;
+}
+
+.capa-meta span strong {
+  display: block;
+  font-weight: 400;
+  color: var(--red);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 0.1rem;
+}
+
+/* ── NAV INTERNO ── */
+.nav-toc {
+  background: var(--paper-mid);
+  border-bottom: 1px solid rgba(74,55,40,0.2);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.nav-toc a {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brown);
+  text-decoration: none;
+  padding: 0.8rem 1.3rem;
+  border-right: 1px solid rgba(74,55,40,0.15);
+  transition: all 0.2s;
+  position: relative;
+}
+
+.nav-toc a:hover {
+  background: var(--red-pale);
+  color: var(--red);
+}
+
+.nav-toc a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+
+.nav-toc a:hover::after { transform: scaleX(1); }
+
+/* ── CONTENT SECTIONS ── */
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.sec {
+  padding: 3.5rem 4.5rem 3.5rem 5.5rem;
+  border-bottom: 1px solid rgba(74,55,40,0.15);
+  position: relative;
+}
+
+.sec:last-child { border-bottom: none; }
+
+/* linha numeração lateral (estilo caderno) */
+.sec-num {
+  position: absolute;
+  left: 1.5rem;
+  top: 3.8rem;
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 100;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: rgba(155,28,28,0.4);
+  writing-mode: vertical-rl;
+  text-transform: uppercase;
+}
+
+.sec-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 100;
+  font-size: 0.62rem;
+  letter-spacing: 0.45em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.sec-title em { color: var(--red); font-style: italic; }
+
+p { margin-bottom: 1rem; }
+p:last-child { margin-bottom: 0; }
+
+strong { font-weight: 600; color: var(--brown); }
+
+em.destaque { color: var(--red); font-style: italic; }
+
+/* ── CAIXA DE AVISO ── */
+.box {
+  border: 1px solid rgba(155,28,28,0.3);
+  background: var(--red-pale);
+  padding: 1.2rem 1.5rem;
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.box::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--red);
+}
+
+.box-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.4em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.box p { font-size: 0.95rem; color: var(--brown); }
+
+/* ── CRONOGRAMA ── */
+.timeline {
+  margin: 1.5rem 0;
+}
+
+.cena {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 0 1.5rem;
+  margin-bottom: 0;
+  position: relative;
+}
+
+.cena + .cena .cena-tempo { padding-top: 1rem; }
+.cena:first-child .cena-tempo { padding-top: 0; }
+
+.cena-tempo {
+  text-align: right;
+  padding-top: 0.15rem;
+  position: relative;
+}
+
+.cena-tempo::after {
+  content: '';
+  position: absolute;
+  right: -1.5rem; top: 0.55rem;
+  width: 8px; height: 8px;
+  background: var(--paper);
+  border: 2px solid var(--red);
+  transform: rotate(45deg);
+  z-index: 1;
+}
+
+.cena-tempo-inner {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--red);
+  text-transform: uppercase;
+  display: block;
+  white-space: nowrap;
+}
+
+.cena-line {
+  position: absolute;
+  right: -1.1rem; top: 0.55rem; bottom: -0.4rem;
+  width: 1px;
+  background: rgba(155,28,28,0.25);
+}
+
+.cena:last-child .cena-line { display: none; }
+
+.cena-body {
+  padding-bottom: 1.8rem;
+  border-bottom: 1px dashed rgba(74,55,40,0.12);
+}
+
+.cena:last-child .cena-body { border-bottom: none; padding-bottom: 0; }
+
+.cena-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+.cena-desc { font-size: 0.95rem; color: #3a2e22; }
+.cena-desc strong { color: var(--red); }
+
+.cena-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.tag {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.5rem;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid;
+  padding: 0.15rem 0.5rem;
+}
+
+.tag-red { border-color: rgba(155,28,28,0.4); color: var(--red); }
+.tag-gold { border-color: rgba(184,134,11,0.4); color: var(--gold); }
+.tag-brown { border-color: rgba(74,55,40,0.3); color: var(--brown-light); }
+
+/* ── PERSONAGENS (fichas resumidas) ── */
+.ficha-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.ficha {
+  border: 1px solid rgba(74,55,40,0.25);
+  background: var(--paper-mid);
+  padding: 1.4rem;
+  position: relative;
+  transition: box-shadow 0.2s;
+}
+
+.ficha:hover {
+  box-shadow: 0 4px 20px rgba(155,28,28,0.12);
+}
+
+.ficha-corner {
+  position: absolute;
+  top: 0; right: 0;
+  width: 30px; height: 30px;
+  border-top: 1px solid rgba(155,28,28,0.3);
+  border-right: 1px solid rgba(155,28,28,0.3);
+}
+
+.ficha-clan {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.5rem;
+  font-weight: 300;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.ficha-nome {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+
+.ficha-papel {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--red);
+  margin-bottom: 0.8rem;
+}
+
+.ficha-hr {
+  border: none;
+  height: 1px;
+  background: rgba(74,55,40,0.2);
+  margin: 0.8rem 0;
+}
+
+.ficha-bio {
+  font-size: 0.88rem;
+  color: #3a2e22;
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+}
+
+.ficha-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+}
+
+.stat-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.52rem;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: var(--brown-light);
+  text-transform: uppercase;
+}
+
+.stat-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.dot-filled, .dot-empty {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+
+.dot-filled { background: var(--red); }
+.dot-empty { background: transparent; border: 1px solid rgba(74,55,40,0.3); }
+
+.ficha-segredo {
+  margin-top: 0.8rem;
+  padding: 0.6rem 0.8rem;
+  background: rgba(155,28,28,0.06);
+  border-left: 2px solid var(--red);
+  font-size: 0.82rem;
+  color: var(--brown);
+  font-style: italic;
+}
+
+.ficha-segredo::before {
+  content: 'Segredo: ';
+  font-style: normal;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.5rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+/* ── NPCS ── */
+.npc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 1.5rem;
+  border: 1px solid rgba(74,55,40,0.2);
+}
+
+.npc-row {
+  display: grid;
+  grid-template-columns: 160px 120px 1fr;
+  gap: 0;
+  background: var(--paper-mid);
+  transition: background 0.15s;
+}
+
+.npc-row:hover { background: var(--red-pale); }
+
+.npc-row:nth-child(even) { background: var(--paper); }
+.npc-row:nth-child(even):hover { background: var(--red-pale); }
+
+.npc-row > div {
+  padding: 0.7rem 1rem;
+  border-right: 1px solid rgba(74,55,40,0.12);
+  font-size: 0.88rem;
+}
+
+.npc-row > div:last-child { border-right: none; }
+
+.npc-header > div {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.52rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  color: var(--brown-light);
+  text-transform: uppercase;
+  background: var(--paper-dark) !important;
+  padding: 0.5rem 1rem;
+  border-right: 1px solid rgba(74,55,40,0.15);
+}
+
+.npc-nome { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--ink); }
+.npc-atitude { font-style: italic; color: var(--red); font-size: 0.82rem; }
+.npc-desc { color: #3a2e22; line-height: 1.5; }
+
+/* ── CENA FINAL BOX ── */
+.cena-final-box {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 2.5rem;
+  margin: 2rem 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cena-final-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(155,28,28,0.2), transparent);
+  pointer-events: none;
+}
+
+.cena-final-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--paper);
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.cena-final-box h3 em { color: #e06060; font-style: italic; }
+
+.cena-final-box p {
+  font-size: 0.95rem;
+  color: rgba(242,234,216,0.85);
+  position: relative;
+  line-height: 1.75;
+}
+
+/* ── DIRETRIZES MESTRES ── */
+.dica-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.dica {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  padding: 1rem;
+  background: var(--paper-mid);
+  border: 1px solid rgba(74,55,40,0.15);
+}
+
+.dica-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
+.dica-text {
+  font-size: 0.88rem;
+  color: #3a2e22;
+  line-height: 1.6;
+}
+
+.dica-text strong { color: var(--red); }
+
+/* ── RODAPÉ ── */
+.rodape {
+  background: var(--ink);
+  color: var(--paper-dark);
+  text-align: center;
+  padding: 2rem;
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 100;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.rodape strong {
+  color: var(--paper);
+  font-weight: 400;
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .page { margin: 0; }
+  .sec { padding: 2.5rem 1.8rem 2.5rem 2.5rem; }
+  .page::after { left: 50px; }
+  .sec-num { display: none; }
+  .ficha-grid { grid-template-columns: 1fr; }
+  .dica-grid { grid-template-columns: 1fr; }
+  .npc-row { grid-template-columns: 1fr 1fr; }
+  .npc-row .npc-desc { display: none; }
+  .cena { grid-template-columns: 65px 1fr; }
+}
+
+/* ── PRINT ── */
+@media print {
+  body { background: white; }
+  .page { margin: 0; box-shadow: none; max-width: 100%; }
+  .nav-toc { display: none; }
+  .sec { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══ CAPA ══ -->
+<header class="capa">
+  <div class="capa-stamp">Vampiro: A Máscara V5 · Oneshot</div>
+  <span class="capa-symbol">🩸</span>
+  <h1 class="capa-title">A <em>Festa</em> do Sangue</h1>
+  <p class="capa-subtitle">Uma noite. Uma mansão. Ninguém sai ileso.</p>
+  <div class="capa-line">
+    <div class="hr"></div><div class="dot"></div><div class="hr"></div>
+  </div>
+  <div class="capa-meta">
+    <span><strong>6–8</strong>Jogadores</span>
+    <span><strong>~3h</strong>Duração</span>
+    <span><strong>V5</strong>Sistema</span>
+    <span><strong>Vitória · ES</strong>Cenário</span>
+    <span><strong>Pré-gerados</strong>Personagens</span>
+  </div>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav class="nav-toc">
+  <a href="#premissa">Premissa</a>
+  <a href="#cronograma">Cronograma</a>
+  <a href="#personagens">Personagens</a>
+  <a href="#npcs">NPCs</a>
+  <a href="#cenaFinal">Cena Final</a>
+  <a href="#mestre">Para o Mestre</a>
+</nav>
+
+<div class="content">
+
+<!-- ══ PREMISSA ══ -->
+<section class="sec" id="premissa">
+  <span class="sec-num">I</span>
+  <span class="sec-label">Contexto</span>
+  <h2 class="sec-title">A <em>Premissa</em></h2>
+
+  <p>
+    Esta é a história de seis a oito vampiros jovens — nenhum com mais de cem anos de Abraço — criados em cidades pequenas do interior do Espírito Santo e esquecidos lá por décadas. Ferramentas dormentes de um ancião da Camarilla chamado, para fins desta sessão, apenas de <strong>O Senhor</strong>.
+  </p>
+
+  <p>
+    Na semana anterior ao oneshot, todos receberam o chamado. O Laço de Sangue fez o resto — eles vieram, conheceram uns aos outros pela primeira vez, e receberam a missão em termos simples: <em>infiltrar-se na festa de aliança entre a Família Giovanni e o Príncipe de Vitória e eliminar o Príncipe e seus aliados próximos.</em>
+  </p>
+
+  <p>
+    O Senhor lhes deu alguns dias para se equipar, comprar informações e conseguir convites. <strong>A sessão começa na noite da festa</strong> — tudo que aconteceu antes é contexto de background, não jogo.
+  </p>
+
+  <div class="box">
+    <span class="box-label">A Mentira Central</span>
+    <p>O Senhor sabe que a missão como descrita é impossível — o Príncipe tem proteção demais. O que ele quer de verdade é que os PJs <strong>apareçam, causem intriga suficiente e plantem desconfiança</strong> entre o Príncipe e os Giovanni. Isso sozinho derrubará o reinado. Os PJs são descartáveis. Essa verdade deve ser descoberta em jogo — não revelada de antemão.</p>
+  </div>
+
+  <p>
+    Os jogadores <strong>não sabem disso no começo.</strong> Eles acreditam que vieram para matar. O que descobrem sobre a missão real — e o que fazem com essa descoberta — é o coração dramático do oneshot.
+  </p>
+</section>
+
+<!-- ══ CRONOGRAMA ══ -->
+<section class="sec" id="cronograma">
+  <span class="sec-num">II</span>
+  <span class="sec-label">Estrutura de Jogo</span>
+  <h2 class="sec-title"><em>Cronograma</em> da Noite</h2>
+
+  <p>A sessão se passa inteiramente na <strong>Mansão Serafim</strong>, um casarão do século XIX na Praia do Canto, Vitória. Três horas divididas em quatro blocos.</p>
+
+  <div class="timeline">
+
+    <div class="cena">
+      <div class="cena-tempo">
+        <span class="cena-tempo-inner">0:00 – 0:20</span>
+        <div class="cena-line"></div>
+      </div>
+      <div class="cena-body">
+        <div class="cena-title">Chegada à Mansão</div>
+        <div class="cena-desc">
+          Os PJs chegam separados ou em pares, com convites arranjados. Primeiro contato com o ambiente: <strong>salões dourados, mortos que servem drinks, o Príncipe sendo ovacionado ao fundo.</strong> Momento de roleplay e apresentação dos personagens entre si — eles mal se conhecem. O narrador descreve os NPCs-chave e onde estão.
+        </div>
+        <div class="cena-tags">
+          <span class="tag tag-brown">Roleplay</span>
+          <span class="tag tag-brown">Orientação</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cena">
+      <div class="cena-tempo">
+        <span class="cena-tempo-inner">0:20 – 1:10</span>
+        <div class="cena-line"></div>
+      </div>
+      <div class="cena-body">
+        <div class="cena-title">A Hora dos Copos — Exploração & Intriga</div>
+        <div class="cena-desc">
+          O bloco mais longo. Cada PJ navega a festa conforme sua agenda. Conversas com NPCs revelam fragmentos da verdade: <strong>a Sheriff suspeita de intrusos</strong>, um Giovanni bêbado faz insinuações sobre "o plano real", um aliado do Príncipe reconhece um dos PJs de uma cidade do interior. Rolagens de Subterfúgio, Carisma, Percepção. Os PJs podem tentar se posicionar, obter informações, ou descobrir que a missão não faz sentido como foi descrita.
+        </div>
+        <div class="cena-tags">
+          <span class="tag tag-gold">Investigação</span>
+          <span class="tag tag-gold">Subterfúgio</span>
+          <span class="tag tag-red">Tensão Crescente</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cena">
+      <div class="cena-tempo">
+        <span class="cena-tempo-inner">1:10 – 1:30</span>
+        <div class="cena-line"></div>
+      </div>
+      <div class="cena-body">
+        <div class="cena-title">O Ponto de Virada — A Verdade à Mesa</div>
+        <div class="cena-desc">
+          Um PJ descobre — ou a Sheriff confronta o grupo de maneira pública — que há intrusos na festa. <strong>O Príncipe congela o evento.</strong> Ninguém sai. Nesse momento, se os PJs ainda não sabem da mentira do Senhor, o próprio Príncipe pode revelar parte dela, ou um Giovanni pode se abrir em troca de imunidade. A cena força uma escolha: <strong>executar a missão impossível, negociar, ou fugir.</strong>
+        </div>
+        <div class="cena-tags">
+          <span class="tag tag-red">Ponto de Virada</span>
+          <span class="tag tag-red">Escolha Crucial</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cena">
+      <div class="cena-tempo">
+        <span class="cena-tempo-inner">1:30 – 2:30</span>
+        <div class="cena-line"></div>
+      </div>
+      <div class="cena-body">
+        <div class="cena-title">Caos Controlado — Resolução</div>
+        <div class="cena-desc">
+          O bloco final é moldado pelas escolhas dos PJs. Pode virar combate, negociação dramática, ou uma corrida para sair da mansão. <strong>Personagens úteis ao Príncipe sobrevivem. Os que tentam a missão original provavelmente morrem.</strong> A intriga já foi plantada — a aliança entre Giovanni e o Príncipe está destruída, independente do resultado direto.
+        </div>
+        <div class="cena-tags">
+          <span class="tag tag-red">Clímax</span>
+          <span class="tag tag-gold">Consequências</span>
+          <span class="tag tag-brown">Variável</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cena">
+      <div class="cena-tempo">
+        <span class="cena-tempo-inner">2:30 – 3:00</span>
+        <div class="cena-line"></div>
+      </div>
+      <div class="cena-body">
+        <div class="cena-title">Epílogo & Debrief</div>
+        <div class="cena-desc">
+          O narrador narra o destino de cada sobrevivente. Debrief fora do jogo: o que cada jogador sentiu, o que a mentira do Senhor representou, o que os personagens fariam diferente. Para grupos que queiram continuar: o Senhor ainda está lá fora.
+        </div>
+        <div class="cena-tags">
+          <span class="tag tag-brown">Encerramento</span>
+          <span class="tag tag-brown">Debrief</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ PERSONAGENS ══ -->
+<section class="sec" id="personagens">
+  <span class="sec-num">III</span>
+  <span class="sec-label">Fichas Resumidas</span>
+  <h2 class="sec-title"><em>Personagens</em> Pré-Gerados</h2>
+
+  <p>Seis personagens para distribuir entre os jogadores. Com 6 jogadores, todos pegam um. Com menos, distribua por afinidade. Cada ficha tem a <strong>missão que o personagem acredita ter</strong> e um <em>segredo pessoal</em> que só aquele jogador sabe.</p>
+
+  <div class="ficha-grid">
+
+    <!-- 1 -->
+    <div class="ficha">
+      <div class="ficha-corner"></div>
+      <div class="ficha-clan">Brujah · Vitória</div>
+      <div class="ficha-nome">Tiago Melo</div>
+      <div class="ficha-papel">O Músculo — Ex-Segurança de Boate</div>
+      <hr class="ficha-hr">
+      <div class="ficha-bio">Abraçado em Cachoeiro de Itapemirim, trabalhou décadas como segurança de casas noturnas mortais. Direto ao ponto, impulsivo, respeita força. Não entende de política vampírica mas sabe quando alguém está mentindo para ele.</div>
+      <div class="ficha-stats">
+        <div class="stat-row">
+          <span class="stat-label">Força</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Presença</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Subterfúgio</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Potência (Disc.)</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ficha-segredo">Reconhece a Sheriff Maristela — ela foi quem prendeu seu Senhor nos anos 90. Pode ser útil. Ou perigoso.</div>
+    </div>
+
+    <!-- 2 -->
+    <div class="ficha">
+      <div class="ficha-corner"></div>
+      <div class="ficha-clan">Toreador · Linhares</div>
+      <div class="ficha-nome">Valentina Ríos</div>
+      <div class="ficha-papel">A Infiltrada — Artista e Manipuladora</div>
+      <hr class="ficha-hr">
+      <div class="ficha-bio">Abraçada por seu talento com aquarela e seu dom natural para fazer pessoas se abrirem. Passou décadas cultivando amizades mortais em Linhares. Adora festas — este ambiente é o seu terreno.</div>
+      <div class="ficha-stats">
+        <div class="stat-row">
+          <span class="stat-label">Persuasão</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Empatia</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Subterfúgio</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Presença (Disc.)</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ficha-segredo">Está genuinamente fascinada pelo Príncipe Dom Rodrigo — não sabe se quer matá-lo ou seduzi-lo. A Besta percebe isso.</div>
+    </div>
+
+    <!-- 3 -->
+    <div class="ficha">
+      <div class="ficha-corner"></div>
+      <div class="ficha-clan">Nosferatu · Colatina</div>
+      <div class="ficha-nome">Benício "Ben" Souza</div>
+      <div class="ficha-papel">O Informante — Hacker e Espião</div>
+      <hr class="ficha-hr">
+      <div class="ficha-bio">Aparência perturbadora que aprendeu a esconder com roupas, óculos escuros e chapéu. Especialista em informações digitais e físicas. Comprou dados sobre todos os presentes na festa antes de chegar.</div>
+      <div class="ficha-stats">
+        <div class="stat-row">
+          <span class="stat-label">Investigação</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Tecnologia</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Furtividade</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Ofuscação (Disc.)</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ficha-segredo">Descobriu antes da festa que o Senhor já vendeu informações sobre os PJs para um terceiro. Não sabe para quem.</div>
+    </div>
+
+    <!-- 4 -->
+    <div class="ficha">
+      <div class="ficha-corner"></div>
+      <div class="ficha-clan">Ventrue · São Mateus</div>
+      <div class="ficha-nome">Dra. Carla Abreu</div>
+      <div class="ficha-papel">A Negociadora — Advogada e Líder Natural</div>
+      <hr class="ficha-hr">
+      <div class="ficha-bio">Abraçada quando era advogada renomada. Entende de hierarquia, protocolo e o valor de saber quando ceder. A mais adaptada à política vampírica do grupo — o que a torna a mais perigosa para o Senhor se mudar de lado.</div>
+      <div class="ficha-stats">
+        <div class="stat-row">
+          <span class="stat-label">Retórica</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Etiqueta</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Liderança</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Dominação (Disc.)</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ficha-segredo">Sente o Laço de Sangue de forma mais fraca que os outros — talvez por ser Ventrue também. Pode resistir a ordens do Senhor, se quiser.</div>
+    </div>
+
+    <!-- 5 -->
+    <div class="ficha">
+      <div class="ficha-corner"></div>
+      <div class="ficha-clan">Gangrel · Interior (Serra)</div>
+      <div class="ficha-nome">Márcio "Lobo" Pereira</div>
+      <div class="ficha-papel">O Explorador — Rastreador e Sentinela</div>
+      <hr class="ficha-hr">
+      <div class="ficha-bio">Passou décadas nas matas da Serra capixaba. Habilidades de sobrevivência excepcionais. Desconfortável em ambientes urbanos e formais. Vai querer sair da festa assim que possível — o que o torna o melhor para encontrar rotas de fuga.</div>
+      <div class="ficha-stats">
+        <div class="stat-row">
+          <span class="stat-label">Sobrevivência</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Percepção</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Etiqueta</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Animalismo (Disc.)</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ficha-segredo">Percebeu que há algo errado na mansão — cheira a armadilha. Não sabe como explicar. Instinto animal raramente erra.</div>
+    </div>
+
+    <!-- 6 -->
+    <div class="ficha">
+      <div class="ficha-corner"></div>
+      <div class="ficha-clan">Malkavian · Vitória (origem)</div>
+      <div class="ficha-nome">Serena das Flores</div>
+      <div class="ficha-papel">A Selvagem Lúcida — Profeta e Curiga</div>
+      <hr class="ficha-hr">
+      <div class="ficha-bio">Abraçada jovem, sua visão de mundo é fragmentada mas intuitivamente precisa. Fala em metáforas. Às vezes diz coisas que só fazem sentido depois. O Senhor a manteve no interior porque era "inconveniente" — ela vê demais.</div>
+      <div class="ficha-stats">
+        <div class="stat-row">
+          <span class="stat-label">Intuição</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Ocultismo</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Autocontrole</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Auspícios (Disc.)</span>
+          <div class="stat-dots">
+            <div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ficha-segredo">Já "viu" o resultado desta noite em um sonho. Ela sobrevive. Mas não sabe se quer.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ NPCS ══ -->
+<section class="sec" id="npcs">
+  <span class="sec-num">IV</span>
+  <span class="sec-label">Elenco de Suporte</span>
+  <h2 class="sec-title">NPCs <em>da Festa</em></h2>
+
+  <p>Cinco figuras principais que os PJs vão encontrar. O narrador deve interpretar cada um de forma distinta — voz, postura, ritmo de fala diferentes.</p>
+
+  <div class="npc-list">
+    <div class="npc-row npc-header">
+      <div>Personagem</div>
+      <div>Atitude</div>
+      <div>Papel na Noite</div>
+    </div>
+    <div class="npc-row">
+      <div class="npc-nome">Dom Rodrigo Lacerda<br><small style="font-weight:400;font-size:0.75rem;color:#7a5c42;">Príncipe · Ventrue</small></div>
+      <div class="npc-atitude">Cauteloso</div>
+      <div class="npc-desc">Anfitrião formal, discursos longos, aperto de mão firme. Percebe coisas que não comenta. Se alguém lhe oferecer informações sobre a conspiração, ele <em>ouvirá</em>. Pode tornar-se inesperado aliado.</div>
+    </div>
+    <div class="npc-row">
+      <div class="npc-nome">Maristela Fontes<br><small style="font-weight:400;font-size:0.75rem;color:#7a5c42;">Sheriff · Brujah</small></div>
+      <div class="npc-atitude">Hostil</div>
+      <div class="npc-desc">Circula pela festa, observa. Já marcou os PJs como suspeitos. No Ponto de Virada, é ela quem age primeiro. Pode ser enganada com Subterfúgio dif. 3 — mas só uma vez.</div>
+    </div>
+    <div class="npc-row">
+      <div class="npc-nome">Lorenzo Giovanni<br><small style="font-weight:400;font-size:0.75rem;color:#7a5c42;">Família Giovanni · Emissário</small></div>
+      <div class="npc-atitude">Ambíguo</div>
+      <div class="npc-desc">Encantador, copo de vinho sempre cheio. Sabe do plano do Senhor e tem sua própria agenda. Se os PJs chegarem a ele antes do Ponto de Virada, pode revelar a mentira central — por um favor.</div>
+    </div>
+    <div class="npc-row">
+      <div class="npc-nome">Concetta Giovanni<br><small style="font-weight:400;font-size:0.75rem;color:#7a5c42;">Família Giovanni · Maga</small></div>
+      <div class="npc-atitude">Perigosa</div>
+      <div class="npc-desc">Silenciosa, de preto, raramente bebe. Necromante. Se houver combate, ela age por último — e é a ameaça mais séria do salão. Sua lealdade é à família, não ao Príncipe nem ao Senhor.</div>
+    </div>
+    <div class="npc-row">
+      <div class="npc-nome">Wendell Paes<br><small style="font-weight:400;font-size:0.75rem;color:#7a5c42;">Aliado do Príncipe · Nosferatu</small></div>
+      <div class="npc-atitude">Curioso</div>
+      <div class="npc-desc">Disfarçado de garçom. Vendeu informações sobre os PJs para o Príncipe na semana anterior — ele sabe que são suspeitos. Se confrontado, pode negociar. Conhece a verdade do plano do Senhor.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══ CENA FINAL ══ -->
+<section class="sec" id="cenaFinal">
+  <span class="sec-num">V</span>
+  <span class="sec-label">O Clímax</span>
+  <h2 class="sec-title">A <em>Cena Final</em> — Três Caminhos</h2>
+
+  <p>O oneshot não tem um único final. Dependendo das escolhas dos PJs no bloco de resolução, um destes três caminhos se abre. O narrador deve se preparar para todos, mas deixar a narrativa seguir para onde os jogadores levam.</p>
+
+  <div class="cena-final-box">
+    <h3>Caminho I — <em>Peões até o Fim</em></h3>
+    <p>Os PJs tentam executar a missão como descrita. A proteção do Príncipe é real. Metade do grupo morre. Os sobreviventes fogem — e descobrem que o Senhor já desapareceu. A intriga foi plantada. Eles foram usados. Podem gastar o resto da existência procurando-o.</p>
+  </div>
+
+  <div class="cena-final-box" style="margin-top:1rem;">
+    <h3>Caminho II — <em>Troca de Tabuleiro</em></h3>
+    <p>Os PJs revelam o plano ao Príncipe antes que o caos se instale. Dom Rodrigo os usa como prova viva da conspiração — expõe os Giovanni publicamente, fortalece sua posição e os PJs ganham o que ninguém esperava: <strong>território em Vitória e um Senhor preso</strong>. Mas devem ao Príncipe um favor enorme.</p>
+  </div>
+
+  <div class="cena-final-box" style="margin-top:1rem;">
+    <h3>Caminho III — <em>O Caos Serve a Todos</em></h3>
+    <p>Os PJs deixam as facções destruírem umas às outras — fogem durante o conflito entre a Sheriff, os Giovanni e os aliados do Príncipe. A aliança desmorona, o Príncipe fica enfraquecido, e os PJs somem de Vitória. Livres do Senhor. Sem território. Sem aliados. <strong>E finalmente, pela primeira vez, por conta própria.</strong></p>
+  </div>
+</section>
+
+<!-- ══ MESTRE ══ -->
+<section class="sec" id="mestre">
+  <span class="sec-num">VI</span>
+  <span class="sec-label">Guia do Narrador</span>
+  <h2 class="sec-title">Para o <em>Mestre</em></h2>
+
+  <div class="box">
+    <span class="box-label">Para jogadores novatos no sistema</span>
+    <p>Gaste 10 minutos antes da sessão explicando apenas: dados de dez faces, quanto mais fichas melhor, falha crítica em dois 1s. Deixe mecânicas como Humanidade e Besta emergirem naturalmente durante o jogo — não explique de antemão.</p>
+  </div>
+
+  <div class="dica-grid">
+    <div class="dica">
+      <div class="dica-icon">⏱️</div>
+      <div class="dica-text"><strong>Controle o tempo:</strong> Se estiver em 1h10 e os PJs ainda não toparam o Ponto de Virada, force-o — a Sheriff confronta alguém publicamente. O clock da sessão não perdoa.</div>
+    </div>
+    <div class="dica">
+      <div class="dica-icon">🎭</div>
+      <div class="dica-text"><strong>Os segredos das fichas:</strong> Passe cada ficha em particular para o jogador e leia o segredo com ele. Isso cria cumplicidade. Diga: "só você sabe disso."</div>
+    </div>
+    <div class="dica">
+      <div class="dica-icon">🇧🇷</div>
+      <div class="dica-text"><strong>Use o Brasil:</strong> A festa tem cheiro de dendê no buffet, axé no fundo, um político mortal bêbado na varanda. O sobrenatural fica mais aterrorizante quando o cenário é reconhecível.</div>
+    </div>
+    <div class="dica">
+      <div class="dica-icon">🩸</div>
+      <div class="dica-text"><strong>O Laço de Sangue:</strong> Quando um PJ quiser agir contra os interesses do Senhor, peça rolagem de Autocontrole (dif. 2). Se falhar, descreva a hesitação interna — não bloqueie, apenas pese.</div>
+    </div>
+    <div class="dica">
+      <div class="dica-icon">🎲</div>
+      <div class="dica-text"><strong>Falha ≠ Morte:</strong> Com 6+ jogadores, mortes precoces entediam. Reserve mortes para o clímax — antes disso, falhas criam complicações, não eliminação.</div>
+    </div>
+    <div class="dica">
+      <div class="dica-icon">🌑</div>
+      <div class="dica-text"><strong>A verdade do Senhor:</strong> Revele-a gradualmente. Lorenzo Giovanni sabe parte. Wendell sabe mais. O Príncipe sabe quase tudo. Cada pista obtida deve custar algo aos PJs.</div>
+    </div>
+    <div class="dica">
+      <div class="dica-icon">🔊</div>
+      <div class="dica-text"><strong>Playlist sugerida:</strong> MPB instrumental + bossa nova distorcida para a festa. Heavy drone ambient para o clímax. Silêncio absoluto para cenas de revelação.</div>
+    </div>
+    <div class="dica">
+      <div class="dica-icon">✦</div>
+      <div class="dica-text"><strong>A última linha:</strong> Independente do final, termine com: <em>"E o Senhor, onde quer que esteja esta noite, sorri."</em> Deixa a sensação de que o tabuleiro é maior do que eles viram.</div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /content -->
+
+<footer class="rodape">
+  <strong>A Festa do Sangue</strong>
+  Vampiro: A Máscara V5 · Oneshot · Espírito Santo, Brasil
+  <br><br>
+  Vampiro: A Máscara é marca registrada de Paradox Interactive AB · Uso não-comercial
+</footer>
+
+</div><!-- /page -->
+</body>
+</html>
